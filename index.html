@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple House</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hero-container">
+    <div class="overlay"></div>
+    <header>
+      <div class="logo-section">
+        <div class="logo"><span></span></div>
+        <div class="logo-text"><h1>Simple House</h1><p>new restaurant template</p></div>
+      </div>
+      <nav>
+        <a href="#home" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="home-page">
+    <section class="container">
+      <h1>Welcome to Simple House</h1>
+      <p class="intro">Fresh food made every day. Choose a category, explore our menu and enjoy a meal with your family.</p>
+
+      <div class="tabs">
+        <button class="tab active" data-type="pizza">Pizza</button>
+        <button class="tab" data-type="salad">Salad</button>
+        <button class="tab" data-type="noodle">Noodle</button>
+      </div>
+
+      <div class="menu" id="pizza">
+        <div class="food"><img src="images/01.jpg" alt="Veg Bowl"><h3>Veg Bowl</h3></div>
+        <div class="food"><img src="images/02.jpg" alt="Cheese Pizza"><h3>Cheese Pizza</h3></div>
+        <div class="food"><img src="images/03.jpg" alt="Garlic Bread"><h3>Garlic Bread</h3></div>
+        <div class="food"><img src="images/04.jpg" alt="Mushroom Pasta"><h3>Mushroom Pasta</h3></div>
+      </div>
+      <div class="menu" id="salad" hidden>
+        <div class="food"><img src="salad1.jpg" alt="Green Salad"><h3>Green Salad</h3></div>
+        <div class="food"><img src="salad2.jpg" alt="Fruit Salad"><h3>Fruit Salad</h3></div>
+      </div>
+      <div class="menu" id="noodle" hidden>
+        <div class="food"><img src="noodle1.jpg" alt="Veg Noodles"><h3>Veg Noodles</h3></div>
+        <div class="food"><img src="noodle2.jpg" alt="Schezwan Noodles"><h3>Schezwan Noodles</h3></div>
+      </div>
+    </section>
+
+    <div class="second">
+      <div class="food"><img src="images/05.jpg" alt="Veg Balls"><h3>Veg Balls</h3><p>Crispy vegetable balls served with fresh greens and sauce.</p><b>₹180</b></div>
+      <div class="food"><img src="images/06.jpg" alt="French Toast"><h3>French Toast</h3><p>Sweet toast topped with banana, blueberries and honey.</p><b>₹120 / ₹160 / ₹200</b></div>
+      <div class="food"><img src="images/07.jpg" alt="Fruit Salad"><h3>Fruit Salad</h3><p>Fresh greens with watermelon, berries and cheese.</p><b>₹150</b></div>
+      <div class="food"><img src="images/08.jpg" alt="Veg Momos"><h3>Veg Momos</h3><p>Soft steamed momos filled with seasoned vegetables.</p><b>₹100</b></div>
+    </div>
+
+    <div class="feature">
+      <img src="images/ava.jpg" alt="Sliced avocado">
+      <div class="feature-text">
+        <h3>Fresh From the Farm</h3>
+        <p>We pick fresh fruits and vegetables every morning for our kitchen. Want to know more? <a href="#contact">Talk to us</a>. Thank you.</p>
+        <a href="about.html" class="read-more">Read More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div id="contact-page" hidden>
+    <main class="container">
+      <h1>Contact Page</h1>
+      <p class="intro">Have a question or want to book a table? Fill in the form and we will get back to you soon.</p>
+      <div class="contact">
+        <form>
+          <input type="text" placeholder="Name" aria-label="Name" required>
+          <input type="email" placeholder="Email" aria-label="Email" required>
+          <textarea placeholder="Message" aria-label="Message" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+        <div class="address">
+          <h2>Our Address</h2>
+          <p>12, Main Street,<br>Your City - 600001</p>
+          <p>&#9742; 080-090-0110<br>&#9993; info@company.co</p>
+          <div class="social"><a href="#">Facebook</a><a href="#">Twitter</a><a href="#">Instagram</a></div>
+        </div>
+      </div>
+    </main>
+
+    <section class="map">
+      <iframe src="https://maps.google.com/maps?q=Avenida%20Lucio%20Costa%2C%20Barra%20da%20Tijuca&z=15&output=embed" title="Restaurant location map" loading="lazy" allowfullscreen></iframe>
+    </section>
+
+    <section class="faq">
+      <h2 class="faq-title">FAQs</h2>
+      <p class="intro">Here are answers to some common questions.</p>
+      <details><summary>1. What are your opening hours?</summary><p>We are open every day from 11 AM to 10 PM.</p></details>
+      <details><summary>2. Can I book a table online?</summary><p>Yes, send us a message using the contact form.</p></details>
+      <details><summary>3. Do you offer home delivery?</summary><p>Yes, we deliver within 5 km.</p></details>
+      <details><summary>4. Do you have vegetarian food?</summary><p>Yes, we have many vegetarian dishes.</p></details>
+    </section>
+  </div>
+
+  <footer>Copyright &copy; 2020 Simple House | Design: <a href="https://templatemo.com/" target="_blank" rel="noopener">TemplateMo</a></footer>
+
+  <script>
+    const homePage = document.getElementById("home-page");
+    const contactPage = document.getElementById("contact-page");
+
+    function showPage() {
+      const isContact = location.hash === "#contact";
+      homePage.hidden = isContact;
+      contactPage.hidden = !isContact;
+      document.querySelectorAll("nav a").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === (isContact ? "#contact" : "#home"));
+      });
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", showPage);
+    showPage();
+
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".menu").forEach(menu => {
+          menu.hidden = menu.id !== tab.dataset.type;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
